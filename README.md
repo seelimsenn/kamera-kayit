@@ -1,6 +1,6 @@
 # Kamera Kayıt
 
-Basler kameradan video kaydetmek için Mac uygulaması. Basler acA2500-60uc ile denendi.
+Basler kameradan POC videosu almak için Mac uygulaması. Basler acA2500-60uc ile denendi.
 
 **Açmak için** `Kamera Kayıt.command` dosyasına çift tıkla.
 

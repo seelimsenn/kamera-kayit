@@ -36,7 +36,7 @@ KALITELER = {
     "orta": {"ad": "Orta", "uzanti": ".mp4", "piksel": "yuv420p", "olcek": 1, "arg": _h264(72), "bpp": 0.15,
              "aciklama": "Tam çözünürlük, küçük dosya. Uzun kayıtlar için."},
     "yuksek": {"ad": "Yüksek", "uzanti": ".mp4", "piksel": "yuv420p", "olcek": 1, "arg": _h264(80), "bpp": 0.4,
-               "aciklama": "Ayrıntı korunur, her yerde açılır. Çoğu iş için doğru seçim."},
+               "aciklama": "Ayrıntı korunur, her yerde açılır. Çoğu POC için doğru seçim."},
     "cok_yuksek": {"ad": "Çok yüksek", "uzanti": ".mov", "piksel": "bgr0", "olcek": 1, "bpp": 3.6,
                    "arg": ["-c:v", "prores_videotoolbox", "-profile:v", "hq"],
                    "aciklama": "ProRes 422 HQ. Gözle kayıpsız, büyük dosya."},
