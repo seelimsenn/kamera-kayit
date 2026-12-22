@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamera Kayıt</title>
+<link rel="icon" href="ikon.svg">
+<link rel="stylesheet" href="stil.css">
+<script>try { document.documentElement.dataset.tema = localStorage.tema || "acik"; } catch {}</script>
+</head>
+<body>
+<header class="ust">
+  <img class="simge" src="ikon.svg" alt="" width="28" height="28">
+  <h1>Kamera kayıt</h1>
+  <div class="baglanti" id="baglanti" data-durum="araniyor">
+    <span class="nokta"></span><strong id="b-model">Kamera aranıyor</strong>
+    <span id="b-usb"></span><span id="b-isi"></span>
+  </div>
+  <button class="tema" id="tema" aria-label="Koyu temaya geç" title="Koyu temaya geç">
+    <svg class="ay" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 10.800A6.500 6.500 0 1 1 7.200 3a5.200 5.200 0 0 0 7.800 7.800z"/></svg>
+    <svg class="gunes" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M9 1.500v1.700M9 14.800v1.700M1.500 9h1.700M14.800 9h1.700M3.700 3.700l1.200 1.200M13.100 13.100l1.200 1.200M14.300 3.700l-1.200 1.200M4.900 13.100l-1.200 1.200"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="sahne-sutun">
+    <div class="sahne" id="sahne">
+      <canvas id="goruntu" hidden aria-label="Canlı kamera görüntüsü"></canvas>
+      <svg id="cizim" aria-hidden="true"></svg>
+
+      <div class="sahne-ust" id="sahne-ust" hidden>
+        <div class="okuma"><b id="o-fps">–</b> FPS</div>
+        <div class="okuma" id="o-boyut">–</div>
+        <div class="bosluk"></div>
+        <button class="sahne-dugme" id="d-yakin" aria-pressed="false" title="Kısayol: Z. Görüntüye çift tıklayarak o noktaya da yakınlaşabilirsin.">1:1 yakınlaş</button>
+        <button class="sahne-dugme" id="d-roi" title="Kısayol: R">
+          <svg viewBox="0 0 16 16"><path d="M1.5 5V3.5l2-2H5M11 1.5h1.5l2 2V5M14.5 11v1.5l-2 2H11M5 14.5H3.5l-2-2V11"/></svg>ROI çiz</button>
+      </div>
+
+      <div class="roi-cubuk" id="roi-cubuk" hidden>
+        <span id="roi-ipucu">Kaydedilecek alanı fareyle çiz</span>
+        <button class="sahne-dugme" id="roi-vazgec">Vazgeç</button>
+        <button class="sahne-dugme dolu" id="roi-uygula">Uygula</button>
+      </div>
+
+      <div class="engel" id="engel" hidden>
+        <img src="ikon.svg" alt="" width="48" height="48">
+        <h2 id="e-baslik"></h2>
+        <div id="e-metin"></div>
+      </div>
+    </div>
+
+    <div class="kayit-cubugu" id="kayit-cubugu">
+      <div class="kc-sol">
+        <label class="alan ad-alan"><span>Kayıt adı</span>
+          <input id="kayit-adi" type="text" maxlength="60" placeholder="kayit" autocomplete="off" spellcheck="false"></label>
+        <label class="alan"><span>Süre sınırı</span>
+          <select id="sure-siniri">
+            <option value="0">Sınırsız</option><option value="5">5 saniye</option><option value="10">10 saniye</option>
+            <option value="30">30 saniye</option><option value="60">1 dakika</option><option value="300">5 dakika</option>
+            <option value="600">10 dakika</option><option value="1800">30 dakika</option>
+          </select></label>
+      </div>
+      <button class="kayit-dugme" id="kayit-dugme" disabled title="Kısayol: boşluk tuşu">
+        <span class="kd-simge"></span><span id="kd-yazi">Kaydı başlat</span>
+      </button>
+      <div class="kc-sag">
+        <div class="sayac" id="sayac" hidden>
+          <div class="sayac-sure" id="s-sure">00:00</div>
+          <div class="sayac-bilgi"><span id="s-boyut"></span><span id="s-dusen"></span></div>
+        </div>
+        <button class="dugme" id="d-foto" title="Kısayol: F" disabled>Fotoğraf çek</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="sekmeler" role="tablist">
+      <button role="tab" id="t-ayar" aria-controls="p-ayar" aria-selected="true">Ayarlar</button>
+      <button role="tab" id="t-kayit" aria-controls="p-kayit" aria-selected="false">Kayıtlar</button>
+    </div>
+
+    <div class="govde" id="p-ayar" role="tabpanel" aria-labelledby="t-ayar">
+      <fieldset disabled class="bolum" id="f-roi">
+        <legend>Kayıt alanı (ROI)</legend>
+        <div class="roi-duzen">
+          <svg class="harita" id="harita" role="img" aria-label="ROI'nin sensördeki yeri"></svg>
+          <div class="roi-alanlar">
+            <label>X<input id="r-x" inputmode="numeric"></label>
+            <label>Y<input id="r-y" inputmode="numeric"></label>
+            <label>Genişlik<input id="r-w" inputmode="numeric"></label>
+            <label>Yükseklik<input id="r-h" inputmode="numeric"></label>
+          </div>
+        </div>
+        <div class="sira">
+          <button class="dugme birincil" id="p-roi">Kutu çiz</button>
+          <button class="dugme" id="p-ortala">Ortala</button>
+          <button class="dugme" id="p-tam">Tüm sensör</button>
+        </div>
+        <p class="not" id="roi-not"></p>
+      </fieldset>
+
+      <fieldset disabled class="bolum" id="f-isik">
+        <legend>Işık</legend>
+        <label class="anahtar"><span>Otomatik parlaklık<small>Pozlamayı ve kazancı ortama göre ayarlar</small></span>
+          <input type="checkbox" role="switch" id="a-parlaklik"></label>
+        <div class="kaydirma" id="k-hedef">
+          <label for="hedef">Hedef parlaklık</label>
+          <span class="deger"><input id="hedef-y" inputmode="numeric" aria-label="Hedef parlaklık yüzde"><i>%</i></span>
+          <input type="range" id="hedef">
+        </div>
+        <div class="kaydirma" id="k-poz">
+          <label for="poz">Pozlama</label>
+          <label class="oto"><input type="checkbox" id="a-poz">Otomatik</label>
+          <span class="deger"><input id="poz-y" inputmode="decimal" aria-label="Pozlama milisaniye"><i>ms</i></span>
+          <input type="range" id="poz" min="0" max="1000">
+        </div>
+        <div class="kaydirma" id="k-kaz">
+          <label for="kaz">Kazanç</label>
+          <label class="oto"><input type="checkbox" id="a-kaz">Otomatik</label>
+          <span class="deger"><input id="kaz-y" inputmode="decimal" aria-label="Kazanç desibel"><i>dB</i></span>
+          <input type="range" id="kaz" step="0.1">
+        </div>
+        <svg class="hist" id="hist" viewBox="0 0 64 24" preserveAspectRatio="none" role="img" aria-label="Işık dağılımı"><path/></svg>
+        <p class="not" id="isik-not"></p>
+        <label class="anahtar" id="k-beyaz"><span>Otomatik beyaz dengesi</span>
+          <input type="checkbox" role="switch" id="a-beyaz"></label>
+      </fieldset>
+
+      <fieldset disabled class="bolum" id="f-hiz">
+        <legend>Hız</legend>
+        <div class="kaydirma">
+          <label for="fps">Saniyedeki kare</label>
+          <label class="oto"><input type="checkbox" id="a-fps">En yüksek</label>
+          <span class="deger"><input id="fps-y" inputmode="decimal" aria-label="Saniyedeki kare"><i>FPS</i></span>
+          <input type="range" id="fps" min="1" step="1">
+        </div>
+        <p class="not" id="fps-not"></p>
+      </fieldset>
+
+      <fieldset disabled class="bolum" id="f-netlik">
+        <legend>Netlik</legend>
+        <label class="anahtar"><span>Otomatik netlik<small>Yumuşak görüntüyü yazılımla keskinleştirir, kayda da işler</small></span>
+          <input type="checkbox" role="switch" id="a-netlik"></label>
+        <div class="odak">
+          <div class="odak-ust"><span>Lens ayarı</span><button class="baglanti-dugme" id="d-netlik-sifir">Sıfırla</button></div>
+          <div class="odak-cubuk"><div id="odak-dolu"></div></div>
+          <p class="not" id="odak-not"></p>
+        </div>
+        <label class="anahtar"><span>Net kenarları göster<small>Yalnızca ekranda yeşile boyar, kayda girmez</small></span>
+          <input type="checkbox" role="switch" id="a-vurgu"></label>
+      </fieldset>
+
+      <fieldset disabled class="bolum" id="f-kalite">
+        <legend>Kalite</legend>
+        <div class="kalite" id="kalite" role="radiogroup" aria-label="Kayıt kalitesi"></div>
+        <p class="kalite-ad"><strong id="q-ad"></strong> <span id="q-aciklama"></span></p>
+        <p class="not" id="q-not"></p>
+      </fieldset>
+
+      <fieldset disabled class="bolum" id="f-yon">
+        <legend>Görüntü yönü</legend>
+        <label class="anahtar"><span>Yatay çevir</span><input type="checkbox" role="switch" id="a-yatay"></label>
+        <label class="anahtar"><span>Dikey çevir</span><input type="checkbox" role="switch" id="a-dikey"></label>
+      </fieldset>
+    </div>
+
+    <div class="govde" id="p-kayit" role="tabpanel" aria-labelledby="t-kayit" hidden>
+      <div class="klasor">
+        <div><span>Kayıt klasörü</span><b id="klasor-yol"></b></div>
+        <div class="sira"><button class="dugme" id="d-klasor-ac">Klasörü aç</button><button class="dugme" id="d-klasor">Değiştir</button></div>
+      </div>
+      <ul class="liste" id="liste"></ul>
+    </div>
+  </aside>
+</main>
+
+<dialog id="oynatici"><div class="oy-ust"><b id="oy-ad"></b><button class="dugme" id="oy-kapat">Kapat</button></div><video id="oy-video" controls playsinline></video></dialog>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite" hidden><span></span><button hidden>Finder'da göster</button></div>
+<script src="uygulama.js" type="module"></script>
+</body>
+</html>

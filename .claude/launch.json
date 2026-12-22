@@ -1,0 +1,3 @@
+{"version":"0.0.1","configurations":[
+  {"name":"kayit","runtimeExecutable":".venv/bin/python","runtimeArgs":["uygulama.py","--sessiz"],"port":8420},
+  {"name":"deneme","runtimeExecutable":".venv/bin/python","runtimeArgs":["uygulama.py","--sessiz","--deneme","--port","8421"],"port":8421}]}

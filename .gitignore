@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+kayitlar/
+son_ayarlar.json
+son_ayarlar.tmp
