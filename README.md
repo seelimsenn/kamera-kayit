@@ -1,8 +1,23 @@
 # Kamera Kayıt
 
+**Türkçe** · [English](README.en.md)
+
 Basler kameradan POC videosu almak için Mac uygulaması. Basler acA2500-60uc ile denendi.
 
-**Açmak için** `Kamera Kayıt.command` dosyasına çift tıkla.
+![Uygulamanın ana ekranı: solda canlı görüntü, sağda ayarlar, altta kayıt düğmesi](docs/ekran.png)
+
+*Ekran görüntüsü deneme modundan: çizgili desen Basler'ın kamera taklidinden geliyor.*
+
+## Açmak
+
+Uygulama video yazmak için ffmpeg kullanıyor. Yoksa önce onu kur:
+
+```bash
+brew install ffmpeg
+```
+
+Sonra `Kamera Kayıt.command` dosyasına çift tıkla. İlk açılışta gereken paketleri kendisi kurar; bu birkaç
+dakika sürebilir.
 
 ## Kamerayı takarken
 
@@ -44,6 +59,13 @@ Boşluk: kaydı başlat ya da durdur. F: fotoğraf. R: ROI çiz. Z ya da çift t
 - `kamera.py` kamera, `kayit.py` video yazımı, `goruntu.py` netlik ve ışık ölçümü, `sunucu.py` yerel sunucu, `web/` arayüz.
 - Kamera olmadan açmak: `.venv/bin/python uygulama.py --deneme`
 - Testler: `uv pip install --python .venv/bin/python pytest httpx httpx2`, sonra `.venv/bin/python -m pytest testler`
+
+## Nasıl yaptım
+
+Basler kameradan düzgün video almak için kendi uygulamamı istedim. Neye ihtiyacım olduğunu ben
+belirledim, kodu yapay zekâ asistanıyla (Claude) birlikte yazdım. Beş kalite basamağı da gerçek kamerayla,
+tam çözünürlükte ve 60 FPS'te 4–10 saniyelik kayıtlarla denendi, kare düşmedi. Kablo kopması yalnız kamera
+taklidiyle denendi.
 
 ## Yazı tipi
 
